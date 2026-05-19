@@ -3,6 +3,7 @@ import ProductCard from './ProductCard';
 
 // Khai báo hằng số chứa đường dẫn URL của API
 const API_URL = 'https://6a028fdd0d92f63dd253c2cc.mockapi.io/api/v1/fechAPI';
+// Khai báo object chứa dữ liệu mặc định cho form khi thêm mới sản phẩm 
 const EMPTY_FORM = {
   name: '',
   description: '',
@@ -225,13 +226,13 @@ const ProductList = () => {
       {error && <p className="error-text">{error}</p>}
 
       <section className="product-grid">
-        {products.map((product) => (
+        {products.map((product_tiennhut) => (
           <ProductCard
-            key={product.id}
-            product={product}
+            key={product_tiennhut.id}
+            product_tiennhut={product_tiennhut}
             onEdit={handleEditProduct}
             onDelete={handleDeleteProduct}
-            isDeleting={deletingProductId === product.id}
+            isDeleting={deletingProductId === product_tiennhut.id}
           />
         ))}
       </section>
