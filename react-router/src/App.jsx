@@ -1,25 +1,12 @@
-import { Routes, Route, NavLink } from "react-router-dom";
+  import { BrowserRouter } from "react-router-dom";
+  import AppRoutes from './components/routes/AppRoutes';
 
-import Home from "./components/Home";
-import About from "./components/About";
-import Contact from "./components/Contact";
+  function App() {
+    return (
+      <BrowserRouter>
+        <AppRoutes />
+      </BrowserRouter>
+    );
+  }
 
-function App() {
-  return (
-    <>
-      <nav className="nav">
-        <NavLink to="/">Home</NavLink>
-        <NavLink to="/about">About</NavLink>
-        <NavLink to="/contact">Contact</NavLink>
-      </nav>
-
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-      </Routes>
-    </>
-  );
-}
-
-export default App;
+  export default App;
