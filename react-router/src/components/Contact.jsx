@@ -1,5 +1,5 @@
-function Login() {
+function Contact() {
   return <h1>Contact Page</h1>;
 }
 
-export default Login;
+export default Contact;
