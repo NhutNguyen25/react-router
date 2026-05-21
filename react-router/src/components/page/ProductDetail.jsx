@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 
 function ProductDetail() {
   const products = [
@@ -18,6 +18,10 @@ function ProductDetail() {
 
   // Lấy params từ URL
   const { id } = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const color = searchParams.get("color") || "No color";
+  const size = searchParams.get("size") || "No size";
   const product = products.find((item) => item.id === Number(id));
 
   if (!product) {
@@ -30,6 +34,12 @@ function ProductDetail() {
 
       <h2>Product ID: {id}</h2>
       <h2>Product Name: {product.name}</h2>
+      <h2>Color: {color}</h2>
+      <h2>Size: {size}</h2>
+
+      <button onClick={() => setSearchParams({ color: "red", size: "m" })}>
+        Set Red - M
+      </button>
     </div>
   );
 }
