@@ -7,6 +7,7 @@ import MainLayout from "../layout/MainLayout";
 import Home from "../page/Home";
 import About from "../page/About";
 import Contact from "../page/Contact";
+import ProductDetail from "../page/ProductDetail";
 
 function AppRoutes() {
 
@@ -27,6 +28,10 @@ function AppRoutes() {
         {
           path: "contact",
           element: <Contact />,
+        },
+        {
+          path: "product/:id",
+          element: <ProductDetail />,
         },
       ],
     },
